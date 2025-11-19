@@ -1,77 +1,148 @@
 #include <iostream>
+#include <cmath>
 #include <Windows.h>
 using namespace std;
 
-void wczytajPunkty(double* &x, double* &y, int &n) {
+double odleglosc(double x, double y) {
+	return sqrt(x*x + y * y);
+}
 
+void wczytajPunkty(double* &x, double* &y, int n) {
 	x = new double[n];
 	y = new double[n];
 
 	for (int i = 0; i < n; i++) {
-		cout << "Podaj współrzędne punktu " << i + 1 << " (x y): ";
+		cout << "Podaj wspolrzedne punktu " << i + 1 << " (x y): ";
 		cin >> x[i] >> y[i];
 	}
 }
-void cwiartka1(double* &x, double * &y, int &n) {
-	for (int i = 0; i < n; i++) {
-		if (x[i] > 0 and y[i] > 0) {
-			cout << "(" << y[i] << "," << x[i] << ")" << endl;
 
+void bezcwiartki(double* &x, double* &y, int n) {
+
+	double najdalszy = 0;      
+	int index = 0;             
+	for (int i = 0; i < n; i++) {
+
+		double d = odleglosc(x[i], y[i]); 
+
+		cout << "(" << x[i] << ", " << y[i] << ")"
+			<< " | odleglosc od (0,0): " << d << endl;
+
+		if (d > najdalszy) { 
+			najdalszy = d;
+			index = i;     
+		}
+	}
+	cout << "\nNajdalej oddalony punkt to: ("
+		<< x[index] << ", " << y[index] << ")"
+		<< " | odleglosc = " << najdalszy << endl;
+}
+
+
+void cwiartka1(double* &x, double* &y, int n) {
+	double najdalszy = 0;
+	int index = 0;
+	for (int i = 0; i < n; i++) {
+		double d = odleglosc(x[i], y[i]);
+		if (x[i] > 0 && y[i] > 0) {
+			cout << "(" << x[i] << ", " << y[i] << ")"
+				<< " | odleglosc od (0,0): " << odleglosc(x[i], y[i]) << endl;
+			if (d > najdalszy) {
+				najdalszy = d;
+				index = i;
+			}
+		}
+		cout << "\nNajdalej oddalony punkt to: ("
+			<< x[index] << ", " << y[index] << ")"
+			<< " | odleglosc = " << najdalszy << endl;
 		}
 	}
 
-}
-void cwiartka2(double* &x, double * &y, int &n) {
-	for (int i = 0; i < n; i++) {
-		if (x[i] < 0 and y[i] > 0) {
-			cout << "(" << y[i] << "," << x[i] << ")" << endl;
 
+void cwiartka2(double* &x, double* &y, int n) {
+	double najdalszy = 0;
+	int index = 0;
+	for (int i = 0; i < n; i++) {
+		double d = odleglosc(x[i], y[i]);
+		if (x[i] < 0 && y[i] > 0) {
+			cout << "(" << x[i] << ", " << y[i] << ")"
+				<< " | odleglosc od (0,0): " << odleglosc(x[i], y[i]) << endl;
+			if (d > najdalszy) {
+				najdalszy = d;
+				index = i;
+			}
+		}
+		cout << "\nNajdalej oddalony punkt to: ("
+			<< x[index] << ", " << y[index] << ")"
+			<< " | odleglosc = " << najdalszy << endl;
 		}
 	}
 
-}
-void cwiartka3(double* &x, double * &y, int &n) {
-	for (int i = 0; i < n; i++) {
-		if (x[i] < 0 and y[i] < 0) {
-			cout << "(" << y[i] << "," << x[i] << ")" << endl;
 
+void cwiartka3(double* &x, double* &y, int n) {
+	double najdalszy = 0;
+	int index = 0;
+	for (int i = 0; i < n; i++) {
+		double d = odleglosc(x[i], y[i]);
+		if (x[i] < 0 && y[i] < 0) {
+			cout << "(" << x[i] << ", " << y[i] << ")"
+				<< " | odleglosc od (0,0): " << odleglosc(x[i], y[i]) << endl;
+			if (d > najdalszy) {
+				najdalszy = d;
+				index = i;
+			}
+		}
+		cout << "\nNajdalej oddalony punkt to: ("
+			<< x[index] << ", " << y[index] << ")"
+			<< " | odleglosc = " << najdalszy << endl;
 		}
 	}
 
-}
-void cwiartka4(double* &x, double * &y, int &n) {
-	for (int i = 0; i < n; i++) {
-		if (x[i] > 0 and y[i] < 0) {
-			cout << "(" << y[i] << "," << x[i] << ")" << endl;
 
+void cwiartka4(double* &x, double* &y, int n) {
+	double najdalszy = 0;
+	int index = 0;
+	for (int i = 0; i < n; i++) {
+		double d = odleglosc(x[i], y[i]);
+		if (x[i] > 0 && y[i] < 0) {
+			cout << "(" << x[i] << ", " << y[i] << ")"
+				<< " | odleglosc od (0,0): " << odleglosc(x[i], y[i]) << endl;
+			if (d > najdalszy) {
+				najdalszy = d;
+				index = i;
+			}
+		}
+		cout << "\nNajdalej oddalony punkt to: ("
+			<< x[index] << ", " << y[index] << ")"
+			<< " | odleglosc = " << najdalszy << endl;
 		}
 	}
 
-}
 
-void bezcwiartki(double* &x, double* &y, int &n) {
-	for (int i = 0; i < n; i++) {
-		cout << " Wspolrzedne punktu " << i + 1 << " : " << x[i] << " , " << y[i] << endl;
-	}
-}
-
-
-int main()
-{
+int main() {
 	double* x = nullptr;
 	double* y = nullptr;
 	int n;
-	float wybor;
+	int wybor;
+
 	cout << "Jaka bedzie ilosc punktow? : ";
 	cin >> n;
+
 	wczytajPunkty(x, y, n);
-	cout << "Wyswietlanie wszystkich czy cwiartke";
+
+	cout << "Wyswietlanie wszystkich (5) lub cwiartki (0-3): ";
 	cin >> wybor;
-	if(wybor == "wszystkie")
-	Sleep(24230);
+
+	if (wybor == 5) bezcwiartki(x, y, n);
+	else if (wybor == 0) cwiartka1(x, y, n);
+	else if (wybor == 1) cwiartka2(x, y, n);
+	else if (wybor == 2) cwiartka3(x, y, n);
+	else if (wybor == 3) cwiartka4(x, y, n);
+	else cout << "Niepoprawny wybor!" << endl;
+	Sleep(2322);
+
 	delete[] x;
 	delete[] y;
 
 	return 0;
 }
-
